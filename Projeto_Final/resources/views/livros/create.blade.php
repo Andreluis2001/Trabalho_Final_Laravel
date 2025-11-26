@@ -167,7 +167,6 @@
 
 @section('scripts')
 <script>
-    // Preview da imagem
     document.getElementById('imagem_capa').addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {

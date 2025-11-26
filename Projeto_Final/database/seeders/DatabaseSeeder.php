@@ -15,13 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Criar usuário administrador
         User::factory()->create([
             'name' => 'Administrador',
             'email' => 'admin@livraria.com',
         ]);
 
-        // Executar seeders
         $this->call([
             CategoriaSeeder::class,
             LivroSeeder::class,

@@ -16,12 +16,10 @@ class LivroController extends Controller
     {
         $query = Livro::with('categoria');
 
-        // Filtro por categoria
         if ($request->filled('categoria_id')) {
             $query->where('categoria_id', $request->categoria_id);
         }
 
-        // Filtro por busca
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
@@ -78,7 +76,6 @@ class LivroController extends Controller
 
         $data = $request->all();
 
-        // Upload da imagem
         if ($request->hasFile('imagem_capa')) {
             $data['imagem_capa'] = $request->file('imagem_capa')->store('livros', 'public');
         }
@@ -138,9 +135,7 @@ class LivroController extends Controller
 
         $data = $request->all();
 
-        // Upload da nova imagem
         if ($request->hasFile('imagem_capa')) {
-            // Deletar imagem anterior se existir
             if ($livro->imagem_capa && Storage::disk('public')->exists($livro->imagem_capa)) {
                 Storage::disk('public')->delete($livro->imagem_capa);
             }
@@ -157,7 +152,6 @@ class LivroController extends Controller
      */
     public function destroy(Livro $livro)
     {
-        // Deletar imagem se existir
         if ($livro->imagem_capa && Storage::disk('public')->exists($livro->imagem_capa)) {
             Storage::disk('public')->delete($livro->imagem_capa);
         }

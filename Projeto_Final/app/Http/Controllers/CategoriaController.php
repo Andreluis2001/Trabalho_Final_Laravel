@@ -53,8 +53,7 @@ class CategoriaController extends Controller
             $query->orderBy('titulo');
         }]);
         
-        // Cookie para lembrar última categoria visualizada
-        cookie()->queue('ultima_categoria', $categoria->id, 60 * 24 * 7); // 7 dias
+        cookie()->queue('ultima_categoria', $categoria->id, 60 * 24 * 7);
         
         return view('categorias.show', compact('categoria'));
     }
